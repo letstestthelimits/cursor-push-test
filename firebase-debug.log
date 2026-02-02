@@ -1,0 +1,69 @@
+[debug] [2026-01-27T05:39:32.100Z] ----------------------------------------------------------------------
+[debug] [2026-01-27T05:39:32.102Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\letst\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-01-27T05:39:32.103Z] CLI Version:   15.4.0
+[debug] [2026-01-27T05:39:32.103Z] Platform:      win32
+[debug] [2026-01-27T05:39:32.103Z] Node Version:  v24.13.0
+[debug] [2026-01-27T05:39:32.103Z] Time:          Tue Jan 27 2026 00:39:32 GMT-0500 (Eastern Standard Time)
+[debug] [2026-01-27T05:39:32.103Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\letst\clawd
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2026-01-27T05:39:52.997Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-01-27T05:39:52.998Z] > authorizing via signed-in user (letstestthelimits@gmail.com)
+[debug] [2026-01-27T05:39:54.742Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:54.743Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:54.748Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2026-01-27T05:39:54.748Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"clawd-kanban-dashboard"}
+[debug] [2026-01-27T05:39:55.263Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2026-01-27T05:39:55.263Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_AVAILABLE","suggestedProjectId":"clawd-kanban-dashboard"}
+[debug] [2026-01-27T05:39:55.767Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:55.768Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:55.768Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2026-01-27T05:39:55.768Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"clawd-kanban-dashboard","name":"Clawd Kanban Dashboard"}
+[debug] [2026-01-27T05:39:56.078Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2026-01-27T05:39:56.078Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.5035710103527541667"}
+[debug] [2026-01-27T05:39:56.081Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:56.081Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:56.082Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 [none]
+[debug] [2026-01-27T05:39:56.177Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 200
+[debug] [2026-01-27T05:39:56.177Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 {"name":"operations/create_project.global.5035710103527541667"}
+[debug] [2026-01-27T05:39:56.687Z] [Project Creation Poller] Retrying task index 0
+[debug] [2026-01-27T05:39:56.688Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:56.688Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:56.688Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 [none]
+[debug] [2026-01-27T05:39:56.772Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 200
+[debug] [2026-01-27T05:39:56.772Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 {"name":"operations/create_project.global.5035710103527541667"}
+[debug] [2026-01-27T05:39:57.778Z] [Project Creation Poller] Retrying task index 0
+[debug] [2026-01-27T05:39:57.778Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:57.779Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:57.779Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 [none]
+[debug] [2026-01-27T05:39:57.859Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 200
+[debug] [2026-01-27T05:39:57.860Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5035710103527541667 {"name":"operations/create_project.global.5035710103527541667","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","gettable":true,"ready":true},"done":true,"response":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.Project","projectNumber":"566550382847","projectId":"clawd-kanban-dashboard","lifecycleState":"ACTIVE","name":"Clawd Kanban Dashboard","createTime":"2026-01-27T05:39:57.039597Z"}}
+[debug] [2026-01-27T05:39:57.863Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:57.863Z] Checked if tokens are valid: true, expires at: 1769495943318
+[debug] [2026-01-27T05:39:57.863Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/clawd-kanban-dashboard:addFirebase [none]
+[debug] [2026-01-27T05:39:58.453Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/clawd-kanban-dashboard:addFirebase 403
+[debug] [2026-01-27T05:39:58.453Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/clawd-kanban-dashboard:addFirebase {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2026-01-27T05:39:58.455Z] Request to https://firebase.googleapis.com/v1beta1/projects/clawd-kanban-dashboard:addFirebase had HTTP Error: 403, The caller does not have permission
+[debug] [2026-01-27T05:39:58.596Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/clawd-kanban-dashboard:addFirebase had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\letst\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\letst\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:325:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] 
+[error] Error: Failed to add Firebase to Google Cloud Platform project. See firebase-debug.log for more info.

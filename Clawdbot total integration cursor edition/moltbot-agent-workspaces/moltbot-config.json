@@ -1,0 +1,274 @@
+{
+  "$schema": "https://molt.bot/config-schema.json",
+  "comment": "Moltbot configuration for autonomous app-building orchestration with local LLMs",
+  
+  "agents": {
+    "list": [
+      {
+        "id": "architect",
+        "name": "Architect",
+        "workspace": "~/clawd-architect",
+        "agentDir": "~/.clawdbot/agents/architect/agent",
+        "model": "ollama/deepseek-r1:32b",
+        "default": true,
+        "identity": {
+          "name": "Architect",
+          "emoji": "🏗️"
+        },
+        "tools": {
+          "allow": [
+            "exec",
+            "read",
+            "write",
+            "edit",
+            "glob",
+            "ls",
+            "subagents",
+            "agent_send",
+            "sessions_list",
+            "sessions_history",
+            "session_status"
+          ]
+        },
+        "sandbox": {
+          "mode": "off",
+          "comment": "Architect runs on host for full filesystem access"
+        }
+      },
+      {
+        "id": "executor-frontend",
+        "name": "Frontend Executor",
+        "workspace": "/apps/_current/ws_frontend",
+        "agentDir": "~/.clawdbot/agents/executor-frontend/agent",
+        "model": "ollama/qwen2.5-coder:32b",
+        "identity": {
+          "name": "Frontend Executor",
+          "emoji": "🎨"
+        },
+        "tools": {
+          "allow": [
+            "exec",
+            "read",
+            "agent_send"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "subagents",
+            "browser",
+            "sessions_send"
+          ]
+        },
+        "sandbox": {
+          "mode": "all",
+          "scope": "agent",
+          "workspaceAccess": "rw",
+          "comment": "Executor runs in sandbox, can only access workspace"
+        }
+      },
+      {
+        "id": "executor-backend",
+        "name": "Backend Executor",
+        "workspace": "/apps/_current/ws_backend",
+        "agentDir": "~/.clawdbot/agents/executor-backend/agent",
+        "model": "ollama/qwen2.5-coder:32b",
+        "identity": {
+          "name": "Backend Executor",
+          "emoji": "⚙️"
+        },
+        "tools": {
+          "allow": [
+            "exec",
+            "read",
+            "agent_send"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "subagents",
+            "browser",
+            "sessions_send"
+          ]
+        },
+        "sandbox": {
+          "mode": "all",
+          "scope": "agent",
+          "workspaceAccess": "rw",
+          "comment": "Executor runs in sandbox, can only access workspace"
+        }
+      },
+      {
+        "id": "reviewer",
+        "name": "Code Reviewer",
+        "workspace": "~/clawd-reviewer",
+        "agentDir": "~/.clawdbot/agents/reviewer/agent",
+        "model": "ollama/deepseek-r1:14b",
+        "identity": {
+          "name": "Reviewer",
+          "emoji": "🔍"
+        },
+        "tools": {
+          "allow": [
+            "exec",
+            "read",
+            "agent_send"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "subagents"
+          ]
+        },
+        "sandbox": {
+          "mode": "off",
+          "comment": "Reviewer needs to read code across workspaces"
+        }
+      }
+    ],
+    "defaults": {
+      "model": "ollama/qwen2.5-coder:32b",
+      "subagents": {
+        "maxConcurrent": 3,
+        "defaultModel": "ollama/deepseek-r1:32b",
+        "autoArchiveSeconds": 3600,
+        "comment": "Use DeepSeek R1 for subagents (reasoning tasks)"
+      },
+      "workspace": "~/clawd",
+      "sandbox": {
+        "mode": "non-main",
+        "scope": "session",
+        "workspaceAccess": "rw"
+      }
+    }
+  },
+
+  "bindings": [
+    {
+      "agentId": "architect",
+      "comment": "All direct messages go to architect by default"
+    }
+  ],
+
+  "tools": {
+    "exec": {
+      "host": "gateway",
+      "security": "allowlist",
+      "ask": "on-miss",
+      "pathPrepend": [
+        "~/.local/bin",
+        "/usr/local/bin",
+        "~/.cursor/bin"
+      ],
+      "safeBins": [
+        "git",
+        "npm",
+        "node",
+        "python",
+        "pytest",
+        "tsc"
+      ],
+      "notifyOnExit": true,
+      "approvalRunningNoticeMs": 10000
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["architect", "executor-frontend", "executor-backend", "reviewer"],
+      "comment": "Allow agents to communicate for task assignment and review"
+    },
+    "web": {
+      "enabled": true,
+      "search": {
+        "apiKey": "${BRAVE_API_KEY}",
+        "provider": "brave"
+      }
+    },
+    "browser": {
+      "enabled": false,
+      "comment": "Not needed for code generation orchestration"
+    }
+  },
+
+  "gateway": {
+    "port": 18789,
+    "bindHost": "127.0.0.1",
+    "auth": {
+      "token": "${GATEWAY_TOKEN}",
+      "comment": "Generate with: openssl rand -hex 32"
+    },
+    "canvasHost": {
+      "enabled": false,
+      "comment": "Not needed for CLI-only orchestration"
+    }
+  },
+
+  "channels": {
+    "comment": "Minimal channel config - using Web UI only for now",
+    "whatsapp": {
+      "enabled": false
+    },
+    "telegram": {
+      "enabled": false
+    },
+    "discord": {
+      "enabled": false
+    }
+  },
+
+  "session": {
+    "mainKey": "main",
+    "archiveAfterDays": 30,
+    "pruning": {
+      "enabled": true,
+      "maxTokens": 100000,
+      "targetTokens": 80000
+    }
+  },
+
+  "providers": {
+    "ollama": {
+      "baseURL": "http://localhost:11434/v1",
+      "models": {
+        "deepseek-r1:32b": {
+          "contextWindow": 163840,
+          "maxTokens": 4096,
+          "comment": "For reasoning tasks: architecture, planning, review"
+        },
+        "qwen2.5-coder:32b": {
+          "contextWindow": 262144,
+          "maxTokens": 8192,
+          "comment": "For code generation: executor agents"
+        },
+        "deepseek-r1:14b": {
+          "contextWindow": 163840,
+          "maxTokens": 4096,
+          "comment": "For lightweight review tasks"
+        }
+      }
+    },
+    "anthropic": {
+      "comment": "Optional fallback for critical failures",
+      "enabled": false,
+      "apiKey": "${ANTHROPIC_API_KEY}",
+      "models": {
+        "claude-opus-4-5": {
+          "fallback": true,
+          "comment": "Use only if local models fail repeatedly"
+        }
+      }
+    }
+  },
+
+  "logging": {
+    "level": "info",
+    "file": "~/.clawdbot/logs/gateway.log",
+    "maxFiles": 7,
+    "maxSize": "10m"
+  },
+
+  "usage": {
+    "tracking": {
+      "enabled": true,
+      "logPath": "~/.clawdbot/logs/usage.jsonl"
+    }
+  }
+}
